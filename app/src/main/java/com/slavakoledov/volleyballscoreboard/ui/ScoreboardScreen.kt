@@ -384,7 +384,7 @@ private fun ScoreCard(
     ) {
         val width = maxWidth.value
         val height = maxHeight.value
-        val innerPadding = min(width, height).coerceIn(10f, 18f).dp * 0.72f
+        val innerPadding = min(width, height).coerceIn(8f, 14f).dp * 0.48f
         val buttonWidth = (width * 0.34f).coerceIn(62f, 94f).dp
         val buttonHeight = (height * 0.22f).coerceIn(48f, 76f).dp
         val scoreFontSize = calculateScoreFontSize(
@@ -393,7 +393,7 @@ private fun ScoreCard(
             height = height,
             showDecrement = showDecrement,
         )
-        val scoreLift = if (showDecrement) buttonHeight * 0.18f else 0.dp
+        val scoreLift = if (showDecrement) buttonHeight * 0.34f else 0.dp
 
         Box(
             modifier = Modifier
@@ -417,7 +417,7 @@ private fun ScoreCard(
                         ),
                     fontSize = scoreFontSize,
                     lineHeight = scoreFontSize,
-                    fontWeight = FontWeight.Light,
+                    fontWeight = FontWeight.Black,
                     color = ScoreboardPalette.ScoreYellow,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
@@ -668,14 +668,14 @@ private fun calculateScoreFontSize(
 ): TextUnit {
     val digits = score.toString().length
     val widthFactor = when (digits) {
-        1 -> 0.82f
-        2 -> 0.47f
-        3 -> 0.33f
-        else -> 0.27f
+        1 -> 0.88f
+        2 -> 0.56f
+        3 -> 0.39f
+        else -> 0.31f
     }
-    val heightFactor = if (showDecrement) 0.46f else 0.62f
+    val heightFactor = if (showDecrement) 0.60f else 0.82f
     return min(width * widthFactor, height * heightFactor)
-        .coerceIn(52f, 156f)
+        .coerceIn(64f, 176f)
         .sp
 }
 
