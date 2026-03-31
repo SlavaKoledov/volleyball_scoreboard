@@ -24,6 +24,11 @@ class ScoreboardViewModelTest {
     }
 
     @Test
+    fun incrementHomeScore_returnsTrueWhenStateChanges() {
+        assertTrue(viewModel.incrementHomeScore())
+    }
+
+    @Test
     fun incrementGuestScore_increasesGuestScore() {
         viewModel.incrementGuestScore()
 
@@ -37,6 +42,11 @@ class ScoreboardViewModelTest {
 
         assertEquals(0, viewModel.uiState.value.homeScore)
         assertEquals(0, viewModel.uiState.value.guestScore)
+    }
+
+    @Test
+    fun decrementHomeScore_returnsFalseWhenStateDoesNotChange() {
+        assertFalse(viewModel.decrementHomeScore())
     }
 
     @Test
@@ -78,6 +88,11 @@ class ScoreboardViewModelTest {
     }
 
     @Test
+    fun resetScores_returnsFalseWhenPartyScoreIsAlreadyZero() {
+        assertFalse(viewModel.resetScores())
+    }
+
+    @Test
     fun toggleDecrementMode_switchesVisibilityState() {
         assertFalse(viewModel.uiState.value.decrementModeEnabled)
 
@@ -88,4 +103,3 @@ class ScoreboardViewModelTest {
         assertFalse(viewModel.uiState.value.decrementModeEnabled)
     }
 }
-

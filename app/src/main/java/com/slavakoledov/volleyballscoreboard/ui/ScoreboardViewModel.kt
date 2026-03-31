@@ -13,30 +13,47 @@ class ScoreboardViewModel(
     private val _uiState = MutableStateFlow(savedStateHandle.restoreUiState())
     val uiState: StateFlow<ScoreboardUiState> = _uiState.asStateFlow()
 
-    fun incrementHomeScore() = updateState { copy(homeScore = homeScore + 1) }
+    fun incrementHomeScore(): Boolean = updateState { copy(homeScore = homeScore + 1) }
 
-    fun incrementGuestScore() = updateState { copy(guestScore = guestScore + 1) }
+    fun incrementGuestScore(): Boolean = updateState { copy(guestScore = guestScore + 1) }
 
-    fun decrementHomeScore() = updateState { copy(homeScore = (homeScore - 1).coerceAtLeast(0)) }
+    fun decrementHomeScore(): Boolean = updateState {
+        if (homeScore == 0) this else copy(homeScore = homeScore - 1)
+    }
 
-    fun decrementGuestScore() = updateState { copy(guestScore = (guestScore - 1).coerceAtLeast(0)) }
+    fun decrementGuestScore(): Boolean = updateState {
+        if (guestScore == 0) this else copy(guestScore = guestScore - 1)
+    }
 
-    fun incrementHomeSets() = updateState { copy(homeSets = homeSets + 1) }
+    fun incrementHomeSets(): Boolean = updateState { copy(homeSets = homeSets + 1) }
 
-    fun incrementGuestSets() = updateState { copy(guestSets = guestSets + 1) }
+    fun incrementGuestSets(): Boolean = updateState { copy(guestSets = guestSets + 1) }
 
-    fun decrementHomeSets() = updateState { copy(homeSets = (homeSets - 1).coerceAtLeast(0)) }
+    fun decrementHomeSets(): Boolean = updateState {
+        if (homeSets == 0) this else copy(homeSets = homeSets - 1)
+    }
 
-    fun decrementGuestSets() = updateState { copy(guestSets = (guestSets - 1).coerceAtLeast(0)) }
+    fun decrementGuestSets(): Boolean = updateState {
+        if (guestSets == 0) this else copy(guestSets = guestSets - 1)
+    }
 
-    fun resetScores() = updateState { copy(homeScore = 0, guestScore = 0) }
+    fun resetScores(): Boolean = updateState {
+        if (homeScore == 0 && guestScore == 0) this else copy(homeScore = 0, guestScore = 0)
+    }
 
-    fun toggleDecrementMode() = updateState { copy(decrementModeEnabled = !decrementModeEnabled) }
+    fun toggleDecrementMode(): Boolean = updateState {
+        copy(decrementModeEnabled = !decrementModeEnabled)
+    }
 
-    private fun updateState(transform: ScoreboardUiState.() -> ScoreboardUiState) {
-        val updatedState = _uiState.value.transform()
+    private fun updateState(transform: ScoreboardUiState.() -> ScoreboardUiState): Boolean {
+        val currentState = _uiState.value
+        val updatedState = currentState.transform()
+        if (updatedState == currentState) {
+            return false
+        }
         _uiState.value = updatedState
         savedStateHandle.saveUiState(updatedState)
+        return true
     }
 
     private fun SavedStateHandle.restoreUiState(): ScoreboardUiState = ScoreboardUiState(
@@ -63,4 +80,3 @@ class ScoreboardViewModel(
         const val KEY_DECREMENT_MODE = "decrementModeEnabled"
     }
 }
-
